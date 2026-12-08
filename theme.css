@@ -1,0 +1,23 @@
+/* "Cold chain" look. Remove this file's link to return to the old design. */
+:root { --bg:#f0f3fb; --ink:#172047; --muted:#58638a; --border:#dce1f2; --panel-2:#f6f8fe;
+  --nav:#1b1f5e; --nav-2:#3540a8; --nav-ink:#dce0ff; --accent:#00796b; --accent-dark:#005f54;
+  --accent-soft:#dcf5f0; --blue:#3556d8; --radius:20px; font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif; }
+[data-theme='dark'] { --bg:#0b0e24; --panel:#151a3a; --panel-2:#1b2148; --ink:#eceeff; --muted:#a6aed6; --border:#2b3263;
+  --nav:#10143a; --nav-2:#303a8c; --accent:#3ed6c0; --accent-dark:#2bb7a3; --accent-soft:#12403c; --blue:#8fa5ff; }
+#sidebar { background:linear-gradient(170deg,var(--nav),#10133b); }
+#nav button.active { background:#fff; color:#1b1f5e; box-shadow:none; border-radius:999px; }
+.panel { border-radius:var(--radius); }
+.kpis .kpi { border:0; border-top:5px solid var(--blue); border-radius:16px; box-shadow:var(--shadow); }
+.kpis .kpi:nth-child(3n+2) { border-top-color:var(--accent); }
+.kpis .kpi:nth-child(3n) { border-top-color:#d9488b; }
+.kpi strong { font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+#layoutToggle { display:none; }
+
+@media (min-width:941px) {
+  #layoutToggle { display:inline-block; }
+  .layout-top .app-shell { flex-direction:column; }
+  .layout-top #sidebar { flex:none; width:100%; height:auto; flex-direction:row; align-items:center; gap:12px; padding:8px 16px; }
+  .layout-top .side-subtitle, .layout-top .side-footer, .layout-top .nav-section { display:none; }
+  .layout-top #nav { display:flex; flex-direction:row; flex:1; min-width:0; gap:6px; overflow-x:auto; padding:4px 0; margin:0; }
+  .layout-top #nav button { width:auto; flex:none; white-space:nowrap; margin:0; }
+}

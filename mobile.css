@@ -1,0 +1,38 @@
+/* Phone and desktop upgrade. Loaded after styles.css; delete the link to undo. */
+.tabbar, .scrim { display: none; }
+
+@media (min-width: 941px) {
+  .table-scroll thead th { position: sticky; top: 0; z-index: 2; background: var(--panel-2); }
+}
+@media (min-width: 1600px) {
+  #content { width: 100%; max-width: 1680px; margin-inline: auto; }
+}
+@media (max-width: 940px) {
+  #sidebar { z-index: 40; height: 100dvh; overflow-y: auto; }
+  #sidebar.open ~ .scrim { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); }
+}
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; } /* stops iOS zoom */
+  .btn, #hamburger, #theme, .logout-top { min-height: 44px; }
+  #content { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .tabbar {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    position: fixed; inset: auto 0 0 0; z-index: 20;
+    background: var(--nav); padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  }
+  .tabbar button {
+    min-height: 52px; min-width: 0; border: 0; border-radius: 10px;
+    background: none; color: var(--nav-ink); font-size: .72rem; line-height: 1.2;
+  }
+  .tabbar button[aria-current="page"] { background: var(--nav-2); color: #fff; font-weight: 700; }
+
+  table.as-cards, table.as-cards tbody, table.as-cards tr, table.as-cards td { display: block; width: 100%; }
+  table.as-cards { min-width: 0 !important; }
+  table.as-cards thead { display: none; }
+  table.as-cards tr { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; padding: 4px 0; }
+  table.as-cards td {
+    display: flex; justify-content: space-between; gap: 12px; border: 0;
+    text-align: right; white-space: normal; overflow-wrap: anywhere;
+  }
+  table.as-cards td[data-th]::before { content: attr(data-th); color: var(--muted); text-align: left; font-weight: 500; }
+}
